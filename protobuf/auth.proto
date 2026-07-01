@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package auth;
+
+// Запит: wallet_service передає ID користувача
+message UserStatusRequest {
+  int32 user_id = 1;
+}
+
+// Відповідь: auth_service повертає статус користувача з бази
+message UserStatusResponse {
+  bool is_exists = 1;
+  bool is_active = 2;
+}
+
+// Опис самого gRPC сервісу та його методів
+service AuthInternalService {
+  rpc CheckUserStatus (UserStatusRequest) returns (UserStatusResponse);
+}

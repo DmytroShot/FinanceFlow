@@ -1,0 +1,14 @@
+[project]
+name = "financeflow-workspace"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+# Вказуємо uv, які папки є нашими мікросервісами
+[workspace]
+members = ["auth_service", "wallet_service"]
+
+[tool.uv.workspace]
+members = [
+    "auth_service",
+    "wallet_service",
+]
